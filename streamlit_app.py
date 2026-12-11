@@ -6,13 +6,14 @@
 # 5. use the URL from prior steps as intput into this simple browser
 
 
+
 import streamlit as st
 import altair as alt
- 
-st.title('My First Streamlit App')
 
-st.text("The URL for this app is: https://jnaiman-is445-demo.streamlit.app/")
-st.text("The URL for its GitHub repo is: https://github.com/jnaiman/is445_streamlit_demo")
+st.title('Streamlit App for IS445: ID43565')
+
+st.text("The URL for this app is: https://is445-lab8-id43565.streamlit.app/")
+st.text("The URL for its GitHub repo is: https://github.com/yulllling/is445_demo")
 
 source = "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/seattle-weather.csv"
 
@@ -33,7 +34,7 @@ points = (
     alt.Chart()
     .mark_point()
     .encode(
-        alt.X("monthdate(date):T", title="Date"),
+        alt.X("monthdate(date):T", title="Date (Month Year)"),
         alt.Y(
             "temp_max:Q",
             title="Maximum Daily Temperature (C)",
@@ -63,7 +64,7 @@ bars = (
     .add_params(click)
 )
 
-chart = alt.vconcat(points, bars, data=source, title="Seattle Weather: 2012-2015")
+chart = alt.vconcat(points, bars, data=source, title="Seattle Weather - 2007 to 2016")
 
 tab1, tab2 = st.tabs(["Streamlit theme (default)", "Altair native theme"])
 
